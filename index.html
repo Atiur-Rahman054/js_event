@@ -36,23 +36,44 @@
     <textarea name="" cols="45" rows="8" id="commentBox"></textarea><br>
     <button id="btn-add-comment">Comment</button>
 
+    <section>
+        <h1>Set and Remove attribute to html via js</h1>
+
+        <input type="text" id="input-delete">
+        <button id="btn-delete" disabled>Delete</button>
+    </section>
+    <section>
+        <ol id="list-item">
+            <li class="item">My Awesome item - 1</li>
+            <li class="item">My Awesome item - 2</li>
+            <li class="item">My Awesome item - 3</li>
+            <li class="item">My Awesome item - 4</li>
+            <li class="item">My Awesome item - 5</li>
+        </ol>
+        <button id="add-new-item">Add list item</button>
+    </section>
+
     <script>
-        //add even listener to the button
-        document.getElementById('btn-add-comment')
-            .addEventListener('click', function () { 
-                //new comment receive
-                const commentBoxEl = document.getElementById('commentBox');
-                const newComment = commentBoxEl.value;
-                //create new element and set the new comment as innerText
-                const newElement = document.createElement('p');
-                newElement.classList.add('comment');
-                newElement.innerText = newComment;
-                //find the perent and set the new element as a child to the perent
-                const commentContainer = document.getElementById('comment-container');
-                commentContainer.appendChild(newElement);
-                //reset the commentbox after submit the comment
-                commentBoxEl.value = '';
-            })
+        //loop item event / problem onk event add hoy memory besi lagbe
+        // const items = document.getElementsByClassName('item');
+        // for (const item of items) {
+        //     item.addEventListener('click', function (event) {
+        //         event.target.parentNode.removeChild(event.target);
+        //     });
+        // }
+
+        document.getElementById('add-new-item')
+            .addEventListener('click', function () {
+                const li = document.createElement('li');
+                li.innerText = 'Brand new item added';
+                li.classList.add('item');
+                const listItem = document.getElementById('list-item');
+                listItem.appendChild(li);
+            });
+        const pNode = document.getElementById('list-item')
+            .addEventListener('click', function (event) { 
+                event.target.parentNode.removeChild(event.target);
+            });
 
     </script>
 
